@@ -2,7 +2,7 @@ package cz.muni.fi.pb162.project;
 
 /**
  * Class for running main method.
- * @author Ludek Bartek
+ * @author Alzbeta Strompova
  *
  */
 public class Main {
