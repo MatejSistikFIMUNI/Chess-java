@@ -7,7 +7,6 @@ package cz.muni.fi.pb162.project;
  */
 public class Main {
 
-
     /**
      * Runs the code.
      *
