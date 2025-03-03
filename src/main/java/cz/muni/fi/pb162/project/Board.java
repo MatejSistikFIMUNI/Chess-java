@@ -7,10 +7,6 @@ package cz.muni.fi.pb162.project;
  * The board consists of a two-dimensional array of pieces. Initially, the board is empty
  */
 public class Board {
-    /**
-     * Two-dimensional array containing pieces on Position
-     * The length is set during the construction
-     */
     private final Piece[][] pieces;
 
     /**
@@ -19,9 +15,6 @@ public class Board {
      */
     public Board(int size) {
         pieces = new Piece[size][size];
-    }
-    public int getSize() {
-        return pieces.length;
     }
 
     /**
@@ -69,6 +62,10 @@ public class Board {
         if (inRange(position)) {
             pieces[position.getLine()][position.getColumn()] = piece;
         }
+    }
+
+    public int getSize() {
+        return pieces.length;
     }
 
 }

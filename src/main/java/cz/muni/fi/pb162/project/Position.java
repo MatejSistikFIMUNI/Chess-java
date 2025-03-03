@@ -9,11 +9,8 @@ package cz.muni.fi.pb162.project;
  *  As indices from 0 for both column and line
  */
 public class Position {
-    /**
-     * Attributes containing position
-     * the values are stored as integer indices that access line and column of position on board
-     */
-    private int line, column;
+    private int line;
+    private int column;
 
     /**
      * Constructor that takes a column and a line as real positions
@@ -50,7 +47,7 @@ public class Position {
      */
     @Override
     public String toString() {
-        return (char)(column + 97) + "" + (line + 1);
+        return (char)(column + 97) + String.valueOf(line + 1);
     }
 
 }
