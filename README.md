@@ -24,7 +24,7 @@ Unless otherwise instructed, create new classes/enums in the `cz.muni.fi.pb162.p
 4. Modify the `Player` class:
    - A player knows the color (either white or black) of his/her pieces.
      The color is given as a second argument of the constructor.
-   - Override `toString` method to return a text in the following format: "_name_-_color_".
+   - Override `toString` method to return a text in the following format: "**_name_**-**_color_**".
    - Enforce the immutability of players by transforming the class into _record_. Think about differences.
      Remove all unnecessary methods.
      > Review restrictions and features of Java records (immutability, inheritance, constructors, and methods).
