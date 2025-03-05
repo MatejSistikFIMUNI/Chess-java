@@ -7,9 +7,11 @@ package cz.muni.fi.pb162.project;
  * The board consists of a two-dimensional array of pieces. Initially, the board is empty
  */
 public class Board {
-    private final Piece[][] pieces;
+    /**
+     * Default value for normal game of chess
+     */
     private static final int DEFAULT_SIZE = 8;
-
+    private final Piece[][] pieces;
     /**
      * Constructs a square board with the specified size
      * @param size is size of the board (number of lines and columns)
@@ -17,6 +19,10 @@ public class Board {
     public Board(int size) {
         pieces = new Piece[size][size];
     }
+
+    /**
+     * overloaded constructor to create board with DEFAULT_SIZE
+     */
     public Board(){
         this(DEFAULT_SIZE);
     }
@@ -42,6 +48,11 @@ public class Board {
         return true;
     }
 
+    /**
+     * method that finds piece on board with given unique id
+     * @param id is unique id of piece that may be on the board
+     * @return position of piece with given id if piece with given id is not on board returns null
+     */
     public Position findCoordinatesOfPieceById(long id) {
         for (int i = 0; i < pieces.length; i++) {
             for (int j = 0; j < pieces[i].length; j++) {
