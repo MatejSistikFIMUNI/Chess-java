@@ -25,8 +25,7 @@ public record Position(int column, int line) {
      * number starting from 1 representing line
      * @return human-readable format of position
      */
-    public Position add(Position position)
-    {
+    public Position add(Position position) {
         return new Position(column + position.column(), line + position.line());
     }
     @Override

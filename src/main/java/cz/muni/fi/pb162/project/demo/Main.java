@@ -17,7 +17,7 @@ public class Main {
      */
     public static void main(String[] args) {
         Player player1 = new Player("Mat", Color.WHITE);
-        Player player2 = new Player("Pat", player1.color().getOpposite());
+        Player player2 = new Player("Pat", player1.color().getOppositeColor());
         Board board = new Board();
     }
 

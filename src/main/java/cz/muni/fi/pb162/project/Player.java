@@ -7,8 +7,7 @@ package cz.muni.fi.pb162.project;
  */
 public record Player(String name, Color color) {
     @Override
-    public String toString()
-    {
+    public String toString() {
         return name + "-" + color;
     }
 

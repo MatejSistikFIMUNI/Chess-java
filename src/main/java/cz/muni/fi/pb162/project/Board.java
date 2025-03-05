@@ -1,7 +1,5 @@
 package cz.muni.fi.pb162.project;
 
-import java.util.concurrent.atomic.AtomicLong;
-
 /**
  * @author Matej Šištík
  * This class represents chessboard which is always square
@@ -19,7 +17,9 @@ public class Board {
     public Board(int size) {
         pieces = new Piece[size][size];
     }
-    public Board(){ pieces = new Piece[DEFAULT_SIZE][DEFAULT_SIZE];}
+    public Board(){
+        this(DEFAULT_SIZE);
+    }
     /**
      * The inRange method checks whether positions are inbounds
      * @param position the position to check
@@ -42,14 +42,12 @@ public class Board {
         return true;
     }
 
-    public Position findCoordinatesOfPieceById(long id)
-    {
+    public Position findCoordinatesOfPieceById(long id) {
         for (int i = 0; i < pieces.length; i++) {
             for (int j = 0; j < pieces[i].length; j++) {
                 Position curPos = new Position(j, i);
                 Piece curPiece = getPiece(curPos);
-                if(curPiece != null && curPiece.getId() == id)
-                {
+                if(curPiece != null && curPiece.getId() == id) {
                     return curPos;
                 }
 

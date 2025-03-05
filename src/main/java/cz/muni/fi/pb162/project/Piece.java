@@ -8,25 +8,22 @@ import java.util.concurrent.atomic.AtomicLong;
  * Later, specific types, e.g., king or knight will be created
  */
 public class Piece {
-    private static final AtomicLong idGen = new AtomicLong();
+    private static final AtomicLong IDGEN = new AtomicLong();
     private final PieceType pieceType;
     private final Color color;
     private final long id;
-    public Piece(Color color, PieceType pieceType)
-    {
-        id = idGen.getAndIncrement();
+    public Piece(Color color, PieceType pieceType) {
+        id = IDGEN.getAndIncrement();
         this.color = color;
         this.pieceType = pieceType;
     }
     public Color getColor(){
         return color;
     }
-    public PieceType getPieceType()
-    {
+    public PieceType getPieceType() {
         return pieceType;
     }
-    public long getId()
-    {
+    public long getId() {
         return id;
     }
 
