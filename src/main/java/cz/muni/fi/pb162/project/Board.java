@@ -7,8 +7,11 @@ package cz.muni.fi.pb162.project;
  * The board consists of a two-dimensional array of pieces. Initially, the board is empty
  */
 public class Board {
+    /**
+     * Default value for normal game of chess
+     */
+    private static final int DEFAULT_SIZE = 8;
     private final Piece[][] pieces;
-
     /**
      * Constructs a square board with the specified size
      * @param size is size of the board (number of lines and columns)
@@ -18,13 +21,19 @@ public class Board {
     }
 
     /**
+     * overloaded constructor to create board with DEFAULT_SIZE
+     */
+    public Board(){
+        this(DEFAULT_SIZE);
+    }
+    /**
      * The inRange method checks whether positions are inbounds
      * @param position the position to check
      * @return true if position is within bounds otherwise returns false
      */
     public boolean inRange(Position position) {
-        return position.getLine() >= 0 && position.getLine() < getSize()
-                && position.getColumn() >= 0 && position.getColumn() < getSize();
+        return position.line() >= 0 && position.line() < getSize()
+                && position.column() >= 0 && position.column() < getSize();
     }
 
     /**
@@ -34,11 +43,29 @@ public class Board {
      */
     public boolean isEmpty(Position position) {
         if (inRange(position)) {
-            return pieces[position.getLine()][position.getColumn()] == null;
+            return pieces[position.line()][position.column()] == null;
         }
         return true;
     }
 
+    /**
+     * method that finds piece on board with given unique id
+     * @param id is unique id of piece that may be on the board
+     * @return position of piece with given id if piece with given id is not on board returns null
+     */
+    public Position findCoordinatesOfPieceById(long id) {
+        for (int i = 0; i < pieces.length; i++) {
+            for (int j = 0; j < pieces[i].length; j++) {
+                Position curPos = new Position(j, i);
+                Piece curPiece = getPiece(curPos);
+                if(curPiece != null && curPiece.getId() == id) {
+                    return curPos;
+                }
+
+            }
+        }
+        return null;
+    }
     /**
      * The method that returns piece at given position
      * @param position the position of piece to be returned
@@ -47,7 +74,7 @@ public class Board {
      */
     public Piece getPiece(Position position) {
         if(inRange(position) && !isEmpty(position)) {
-            return pieces[position.getLine()][position.getColumn()];
+            return pieces[position.line()][position.column()];
         }
         return null;
     }
@@ -60,7 +87,7 @@ public class Board {
      */
     public void putPieceOnBoard(Position position, Piece piece) {
         if (inRange(position)) {
-            pieces[position.getLine()][position.getColumn()] = piece;
+            pieces[position.line()][position.column()] = piece;
         }
     }
 
