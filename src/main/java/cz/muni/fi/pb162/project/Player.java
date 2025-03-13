@@ -1,27 +1,20 @@
 package cz.muni.fi.pb162.project;
 
 /**
- * this class represents player in desktop game
+ * Represents a player in a desktop game.
+ * Each player has a name and an associated color (WHITE or BLACK).
+ * @param name  The name of the player.
+ * @param color The color assigned to the player (WHITE or BLACK).
  * @author Matej Šištík
- * Each player has a name which is assigned when the player is created and never changes
  */
-public class Player {
+public record Player(String name, Color color) {
     /**
-     * Attribute containing the name of player which could be accessed by getter
-     * The Attribute is set in instantiation and cannot be changed
+     * Returns a string representation of the player in the format "name-color".
+     * @return A string containing the player's name and color, separated by a hyphen.
      */
-    private final String name;
-
-    /**
-     * Constructs a player with a name
-     * @param name of player, cannot be changed later on
-     */
-    public Player(String name) {
-        this.name = name;
-    }
-
-    public String getName() {
-        return name;
+    @Override
+    public String toString() {
+        return name + "-" + color;
     }
 
 }

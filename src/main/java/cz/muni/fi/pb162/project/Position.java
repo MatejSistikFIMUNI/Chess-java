@@ -7,21 +7,14 @@ package cz.muni.fi.pb162.project;
  *  As a combination of a letter and a number (e.g., "a1", "b6")
  *  The letter represents the column and the number represents the line
  *  As indices from 0 for both column and line
+ *  @param column The column index (0-based).
+ *  @param line   The line index (0-based).
  */
-public class Position {
-    private int line;
-    private int column;
-
+public record Position(int column, int line) {
     /**
-     * Constructor that takes a column and a line as real positions
-     * @param column integer starting from 0 representing column
-     * @param line integer starting from 0 representing line
+     * constant containing ascii value of 'a'
      */
-    public Position(int column, int line) {
-        this.line = line;
-        this.column = column;
-    }
-
+    private static final int VALUE_OF_A = 97;
     /**
      * Overloaded constructor that takes the column as a letter and line as an integer
      * which are converted into real two-dimensional positions in array
@@ -29,16 +22,18 @@ public class Position {
      * @param line integer starting from 1
      */
     public Position(char column, int line) {
-        this(column - 97, line - 1);
+        this(column - VALUE_OF_A, line - 1);
     }
 
-    public int getLine() {
-        return line;
+    /**
+     * Returns a new position by adding the column and line values of the given position
+     * to the current position.
+     * @param position The position whose column and line values will be added to this position.
+     * @return A new position representing the summed coordinates.
+     */
+    public Position add(Position position) {
+        return new Position(column + position.column(), line + position.line());
     }
-    public int getColumn() {
-        return column;
-    }
-
     /**
      * method that converts positions into human-readable format
      * char starting from character a representing column
@@ -47,7 +42,7 @@ public class Position {
      */
     @Override
     public String toString() {
-        return (char)(column + 97) + String.valueOf(line + 1);
+        return (char)(column + VALUE_OF_A) + String.valueOf(line + 1);
     }
 
 }
