@@ -3,11 +3,13 @@ package cz.muni.fi.pb162.project;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
- * Piece class that represents a generic piece of a game
+ * Represents a generic piece of a game.
+ * Each piece has a unique ID and specific attributes such as color and type.
+ * Implements the Prototype pattern for cloning functionality.
+ *
  * @author Matej Šištík
- * Every piece has a unique id
  */
-public class Piece {
+public class Piece implements Prototype {
     private static final AtomicLong ID_GEN = new AtomicLong();
     private final PieceType pieceType;
     private final Color color;
@@ -24,14 +26,45 @@ public class Piece {
         this.color = color;
         this.pieceType = pieceType;
     }
-    public Color getColor(){
+
+
+    /**
+     * Copy constructor that creates a new piece based on an existing one.
+     * The new piece receives a unique ID.
+     *
+     * @param copy The piece to be copied.
+     */
+    public Piece(Piece copy) {
+        this(copy.color,copy.pieceType);
+    }
+
+    public final Color getColor(){
         return color;
     }
-    public PieceType getPieceType() {
+    public final PieceType getPieceType() {
         return pieceType;
     }
-    public long getId() {
+    public final long getId() {
         return id;
+    }
+    /**
+     * Returns a string representation of the piece.
+     * Uses the first letter of the piece type's name.
+     *
+     * @return A string representing the piece type.
+     */
+    @Override
+    public String toString() {
+        return pieceType.name().substring(0,1);
+    }
+    /**
+     * Creates a clone of the current piece.
+     *
+     * @return A new piece instance with the same attributes but a unique ID.
+     */
+    @Override
+    public Piece makeClone() {
+        return new Piece(this);
     }
 
 }
