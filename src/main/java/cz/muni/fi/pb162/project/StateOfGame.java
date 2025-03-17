@@ -11,20 +11,7 @@ package cz.muni.fi.pb162.project;
  * @author Matej Šištík
  */
 public enum StateOfGame {
-    PLAYING("playing"),
-    PAT("pat"),
-    WHITE_PLAYER_WIN("white_player_win"),
-    BLACK_PLAYER_WIN("black_player_win");
-
-    private final String lowerCaseText;
-    /**
-     * Constructs a game state with its lowercase string representation.
-     *
-     * @param lowerCaseText The lowercase representation of the game state.
-     */
-    StateOfGame(String lowerCaseText) {
-        this.lowerCaseText = lowerCaseText;
-    }
+    PLAYING, PAT, WHITE_PLAYER_WIN , BLACK_PLAYER_WIN;
     /**
      * Returns the lowercase string representation of the game state.
      *
@@ -32,6 +19,6 @@ public enum StateOfGame {
      */
     @Override
     public String toString() {
-        return lowerCaseText;
+        return this.name().toLowerCase();
     }
 }

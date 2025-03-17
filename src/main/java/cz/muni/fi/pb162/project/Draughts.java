@@ -13,7 +13,7 @@ public class Draughts extends Game{
      * @param playerOne The first player, typically playing as white.
      * @param playerTwo The second player, typically playing as black.
      */
-    Draughts(Player playerOne, Player playerTwo){
+    public Draughts(Player playerOne, Player playerTwo){
         super(playerOne, playerTwo);
         setInitialSet();
     }
