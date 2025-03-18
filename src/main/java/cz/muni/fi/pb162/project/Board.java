@@ -81,7 +81,7 @@ public class Board {
 
     /**
      * Places given piece on given position
-     * If hte position is occupied the original piece is replaced
+     * If the position is occupied the original piece is replaced
      * @param position the position on board where piece should be placed
      * @param piece is piece to be placed on given position
      */
