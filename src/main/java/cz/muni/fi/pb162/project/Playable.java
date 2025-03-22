@@ -13,4 +13,14 @@ public interface Playable {
      * @param newPosition new position where piece may be moved
      */
     void move(Position oldPosition, Position newPosition);
+/**
+ * Starts and runs the game loop until the game ends.
+ * This method continuously loops, determining the next player, obtaining user input,
+ * increasing the round count, making a move, and updating the game status.
+ * The user provides input in the form of two board positions:
+ * - The first position represents the piece to be moved.
+ * - The second position represents the destination.
+ *
+ */
+    void play();
 }

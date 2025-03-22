@@ -17,6 +17,28 @@ public class Draughts extends Game{
         super(playerOne, playerTwo);
         setInitialSet();
     }
+    @Override
+    protected void updateStatus() {
+        Piece[] piecesOnBoard = getBoard().getAllPiecesFromBoard();
+        if (piecesOnBoard.length == 0){
+            return;
+        }
+        Color firstPieceColor = piecesOnBoard[0].getColor();
+        for (Piece piece : piecesOnBoard) {
+            if(piece.getColor() != firstPieceColor){
+                setStateOfGame(StateOfGame.PLAYING);
+                return;
+            }
+        }
+        setStateOfGame(firstPieceColor == Color.WHITE ? StateOfGame.WHITE_PLAYER_WIN : StateOfGame.BLACK_PLAYER_WIN);
+    }
+    @Override
+    public void move(Position oldPosition, Position newPosition){
+        super.move(oldPosition, newPosition);
+        promotion(PieceType.DRAUGHTS_MAN, PieceType.DRAUGHTS_KING, newPosition);
+
+
+    }
     /**
      * Initializes the board by placing all pieces in their
      * starting positions according to standard chess rules.
