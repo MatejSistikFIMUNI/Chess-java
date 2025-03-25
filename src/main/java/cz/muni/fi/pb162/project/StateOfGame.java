@@ -11,7 +11,7 @@ package cz.muni.fi.pb162.project;
  * @author Matej Šištík
  */
 public enum StateOfGame {
-    PLAYING, PAT, WHITE_PLAYER_WIN , BLACK_PLAYER_WIN;
+    WHITE_PLAYER_WIN , BLACK_PLAYER_WIN, PLAYING, PAT;
     /**
      * Returns the lowercase string representation of the game state.
      *

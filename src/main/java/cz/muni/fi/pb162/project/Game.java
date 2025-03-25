@@ -1,4 +1,7 @@
 package cz.muni.fi.pb162.project;
+
+import java.util.Scanner;
+
 /**
  * Represents a general game implementation that follows the Playable interface.
  * This class manages players, game state, and board setup.
@@ -6,7 +9,8 @@ package cz.muni.fi.pb162.project;
  *
  * @author Matej Šištík
  */
-public class Game implements Playable {
+public abstract class Game implements Playable {
+    private static final Scanner SCANNER = new Scanner(System.in);
     private final Player playerOne;
     private final Player playerTwo;
     private final Board board;
@@ -24,6 +28,38 @@ public class Game implements Playable {
         this.playerTwo = playerTwo;
         board = new Board();
     }
+    protected abstract void updateStatus();
+
+    protected final void promotion(PieceType toBePromoted, PieceType promotion, Position piecePosition) {
+        Piece piece = getBoard().getPiece(piecePosition);
+        if(piece != null && piece.getPieceType() == toBePromoted &&
+                (7 - piece.getColor().ordinal() * 7 == piecePosition.line())) {
+            getBoard().putPieceOnBoard(piecePosition, new Piece(piece.getColor(), promotion));
+        }
+    }
+    private boolean validateMove(Color currentPlayerColor, Piece oldPosPiece, Piece newPosPiece){
+        return oldPosPiece != null && currentPlayerColor == oldPosPiece.getColor()
+                && (newPosPiece == null || newPosPiece.getColor() != currentPlayerColor);
+    }
+    private Position getInputFromPlayer() {
+        var position = SCANNER.next().trim();
+        char column = position.charAt(0);
+        int line = Integer.parseInt(String.valueOf(position.charAt(1)));
+        return new Position(column, line);
+    }
+    @Override
+    public void play() {
+        while (getStateOfGame() == StateOfGame.PLAYING){
+            Player playerOnTurn = getCurrentPlayer();
+            Position oldPosition = getInputFromPlayer();
+            Position newPosition = getInputFromPlayer();
+            if (validateMove(playerOnTurn.color(), board.getPiece(oldPosition), board.getPiece(newPosition))) {
+                move(oldPosition, newPosition);
+                round++;
+            }
+            updateStatus();
+        }
+    }
 
     /**
      * If positions are valid moves a piece from one position to another on the board otherwise does nothing
@@ -36,6 +72,7 @@ public class Game implements Playable {
         Piece pieceOldPosition = board.getPiece(oldPosition);
         if (pieceOldPosition != null){
             board.putPieceOnBoard(newPosition, pieceOldPosition);
+            board.putPieceOnBoard(oldPosition, null);
         }
     }
     /**

@@ -1,5 +1,8 @@
 package cz.muni.fi.pb162.project;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * @author Matej Šištík
  * This class represents chessboard which is always square
@@ -10,7 +13,10 @@ public class Board {
     /**
      * Default value for normal game of chess
      */
+    private static final String HEADER = "    A   B   C   D   E   F   G   H ";
+    private static final String LINE = "  --------------------------------";
     private static final int DEFAULT_SIZE = 8;
+    private static final int ROWS_FILLED_AT_START = 4;
     private final Piece[][] pieces;
     /**
      * Constructs a square board with the specified size
@@ -47,7 +53,25 @@ public class Board {
         }
         return true;
     }
+    /**
+     * Retrieves all the pieces currently present on the board.
+     * This method iterates through all the positions on the board and collects
+     * all non-null pieces into an array.
+     * @return an array containing all the pieces currently on the board.
+     */
+    protected Piece[] getAllPiecesFromBoard() {
+        List<Piece> piecesOnBoard = new ArrayList<>(getSize() * ROWS_FILLED_AT_START);
+        for (int i = 0; i < getSize(); i++) {
+            for (int j = 0; j < getSize(); j++) {
+                Piece piece = getPiece(new Position(j, i));
+                if(piece != null) {
+                    piecesOnBoard.add(piece);
+                }
+            }
+        }
+        return piecesOnBoard.toArray(new Piece[0]);
 
+    }
     /**
      * method that finds piece on board with given unique id
      * @param id is unique id of piece that may be on the board
@@ -93,6 +117,23 @@ public class Board {
 
     public int getSize() {
         return pieces.length;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(HEADER).append(System.lineSeparator());
+        for (int i = getSize() - 1; i >= 0; i--) {
+            sb.append(LINE).append(System.lineSeparator());
+            sb.append(i + 1).append(" ");
+            for (int j = 0; j < getSize(); j++) {
+                Piece piece = getPiece(new Position(j, i));
+                sb.append("| ").append(piece != null ? piece.toString() : ' ').append(" ");
+            }
+            sb.append("|").append(System.lineSeparator());
+        }
+        sb.append(LINE);
+        return sb.toString();
     }
 
 }

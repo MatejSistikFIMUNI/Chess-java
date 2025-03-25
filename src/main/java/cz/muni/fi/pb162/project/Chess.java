@@ -17,6 +17,30 @@ public class Chess extends Game{
         super(playerOne, playerTwo);
         setInitialSet();
     }
+
+    /**
+     *
+     */
+    @Override
+    protected void updateStatus() {
+        Piece[] piecesOnBoard = getBoard().getAllPiecesFromBoard();
+        Piece foundKing = null;
+        for(Piece piece: piecesOnBoard){
+            if(piece.getPieceType() == PieceType.KING){
+                if(foundKing != null){
+                    setStateOfGame(StateOfGame.PLAYING);
+                    return;
+                }
+                foundKing = piece;
+            }
+        }
+        if(foundKing != null) {
+            setStateOfGame(foundKing.getColor() == Color.WHITE ?
+                    StateOfGame.WHITE_PLAYER_WIN : StateOfGame.BLACK_PLAYER_WIN);
+        }
+
+    }
+
     /**
      * Initializes the chessboard by placing all pieces in their
      * starting positions according to standard chess rules.
@@ -44,6 +68,12 @@ public class Chess extends Game{
             getBoard().putPieceOnBoard(new Position(i, 1), new Piece(Color.WHITE, PieceType.PAWN));
             getBoard().putPieceOnBoard(new Position(i, 6), new Piece(Color.BLACK, PieceType.PAWN));
         }
+    }
+
+    @Override
+    public void move(Position oldPosition, Position newPosition) {
+        super.move(oldPosition, newPosition);
+        promotion(PieceType.PAWN, PieceType.QUEEN, newPosition);
     }
 
 }

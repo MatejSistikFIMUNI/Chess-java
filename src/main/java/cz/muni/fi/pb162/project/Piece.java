@@ -66,5 +66,4 @@ public class Piece implements Prototype {
     public Piece makeClone() {
         return new Piece(this);
     }
-
 }
