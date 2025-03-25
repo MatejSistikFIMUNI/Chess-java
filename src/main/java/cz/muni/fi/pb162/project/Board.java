@@ -1,6 +1,7 @@
 package cz.muni.fi.pb162.project;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * @author Matej Šištík
@@ -12,6 +13,8 @@ public class Board {
     /**
      * Default value for normal game of chess
      */
+    private static final String HEADER = "    A   B   C   D   E   F   G   H ";
+    private static final String LINE = "  --------------------------------";
     private static final int DEFAULT_SIZE = 8;
     private static final int ROWS_FILLED_AT_START = 4;
     private final Piece[][] pieces;
@@ -57,7 +60,7 @@ public class Board {
      * @return an array containing all the pieces currently on the board.
      */
     protected Piece[] getAllPiecesFromBoard() {
-        ArrayList<Piece> piecesOnBoard = new ArrayList<>(getSize() * ROWS_FILLED_AT_START);
+        List<Piece> piecesOnBoard = new ArrayList<>(getSize() * ROWS_FILLED_AT_START);
         for (int i = 0; i < getSize(); i++) {
             for (int j = 0; j < getSize(); j++) {
                 Piece piece = getPiece(new Position(j, i));
@@ -118,11 +121,10 @@ public class Board {
 
     @Override
     public String toString() {
-        String line = "  --------------------------------";
         StringBuilder sb = new StringBuilder();
-        sb.append("    A   B   C   D   E   F   G   H ").append(System.lineSeparator());
+        sb.append(HEADER).append(System.lineSeparator());
         for (int i = getSize() - 1; i >= 0; i--) {
-            sb.append(line).append(System.lineSeparator());
+            sb.append(LINE).append(System.lineSeparator());
             sb.append(i + 1).append(" ");
             for (int j = 0; j < getSize(); j++) {
                 Piece piece = getPiece(new Position(j, i));
@@ -130,7 +132,7 @@ public class Board {
             }
             sb.append("|").append(System.lineSeparator());
         }
-        sb.append(line);
+        sb.append(LINE);
         return sb.toString();
     }
 
