@@ -1,5 +1,6 @@
 package cz.muni.fi.pb162.project;
 
+import java.util.Objects;
 import java.util.Scanner;
 
 /**
@@ -13,7 +14,7 @@ public abstract class Game implements Playable {
     private static final Scanner SCANNER = new Scanner(System.in);
     private final Player playerOne;
     private final Player playerTwo;
-    private final Board board;
+    private Board board;
     private StateOfGame stateOfGame = StateOfGame.PLAYING;
     private int round = 0;
 
@@ -24,9 +25,12 @@ public abstract class Game implements Playable {
      * @param playerTwo The second player in the game.
      */
     public Game(Player playerOne, Player playerTwo) {
+        this(playerOne, playerTwo, new Board());
+    }
+    protected Game(Player playerOne, Player playerTwo, Board board){
         this.playerOne = playerOne;
         this.playerTwo = playerTwo;
-        board = new Board();
+        this.board = board;
     }
     protected abstract void updateStatus();
 
@@ -103,6 +107,9 @@ public abstract class Game implements Playable {
     public final Board getBoard() {
         return board;
     }
+    public final void setBoard(Board board){
+        this.board = board;
+    }
     public final StateOfGame getStateOfGame() {
         return stateOfGame;
     }
@@ -110,5 +117,16 @@ public abstract class Game implements Playable {
         this.stateOfGame = stateOfGame;
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Game that)) {
+            return false;
+        }
+        return Objects.equals(playerOne, that.playerOne) && Objects.equals(playerTwo, that.playerTwo);
+    }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(playerOne, playerTwo);
+    }
 }

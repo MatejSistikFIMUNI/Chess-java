@@ -22,6 +22,13 @@ public class Main {
         Game draughts = new Draughts(player1, player2);
         System.out.println(chess.getBoard().toString());
         System.out.println(draughts.getBoard().toString());
+        var game = new Chess.Builder()
+                .addPlayer(new Player("Mat", Color.WHITE))
+                .addPlayer(new Player("Pat", Color.BLACK))
+                .addPieceToBoard(new Position('e', 1), new Piece(Color.WHITE, PieceType.KING))
+                .build();
+        System.out.println(game.getBoard());
+
     }
 
 }

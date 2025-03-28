@@ -1,5 +1,6 @@
 package cz.muni.fi.pb162.project;
 
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
@@ -9,7 +10,7 @@ import java.util.concurrent.atomic.AtomicLong;
  *
  * @author Matej Šištík
  */
-public class Piece implements Prototype {
+public class Piece implements Prototype<Piece> {
     private static final AtomicLong ID_GEN = new AtomicLong();
     private final PieceType pieceType;
     private final Color color;
@@ -65,5 +66,19 @@ public class Piece implements Prototype {
     @Override
     public Piece makeClone() {
         return new Piece(this);
+    }
+
+    @Override
+    public boolean equals(Object o){
+        if(this.getClass() != o.getClass()){
+            return false;
+        }
+        Piece that = (Piece) o;
+        return this.getPieceType() == that.getPieceType() && this.color == that.color;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(pieceType, color);
     }
 }

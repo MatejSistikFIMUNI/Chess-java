@@ -17,6 +17,9 @@ public class Draughts extends Game{
         super(playerOne, playerTwo);
         setInitialSet();
     }
+    private Draughts(Player playerOne, Player playerTwo, Board board){
+        super(playerOne, playerTwo, board);
+    }
     @Override
     protected void updateStatus() {
         Piece[] piecesOnBoard = getBoard().getAllPiecesFromBoard();
@@ -53,6 +56,20 @@ public class Draughts extends Game{
             getBoard().putPieceOnBoard(new Position(i, 1), new Piece(Color.WHITE, PieceType.DRAUGHTS_MAN));
             getBoard().putPieceOnBoard(new Position(i, 5), new Piece(Color.BLACK, PieceType.DRAUGHTS_MAN));
             getBoard().putPieceOnBoard(new Position(i, 7), new Piece(Color.BLACK, PieceType.DRAUGHTS_MAN));
+        }
+    }
+    /**
+     * Concrete builder class for creating a Chess game.
+     * @author Matej Šištík
+     */
+    public static class Builder extends GameBuilder<Draughts>{
+        /**
+         * Builds and returns a Chess game instance.
+         * @return a new Draughts game with the configured players and board.
+         */
+        @Override
+        public Draughts build() {
+            return new Draughts(getPlayerOne(), getPlayerTwo(), getBoard());
         }
     }
 
