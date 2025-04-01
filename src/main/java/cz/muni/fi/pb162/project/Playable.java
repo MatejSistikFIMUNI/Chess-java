@@ -1,26 +1,23 @@
 package cz.muni.fi.pb162.project;
 
 /**
- * Represents an entity that can be moved from one position to another.
- * @author Matej Šištík
+ * Interface serves as a template, so that every board game has certain methods
+ * without which it would not be playable.
+ *
+ * @author Alzbeta Strompova
  */
 public interface Playable {
+
     /**
-     * method moves the piece from the old position to the
-     * new position on the board. If there is no piece at the source position or the positions are wrong, then the
-     * method does nothing
-     * @param oldPosition old position from which piece may be moved
-     * @param newPosition new position where piece may be moved
+     * Method that does one move in the game. Get piece from {@code oldPosition} and put it to {@code newPosition}.
+     *
+     * @param oldPosition coordinates of piece we want to move.
+     * @param newPosition coordinates of place we want to put this piece.
      */
     void move(Position oldPosition, Position newPosition);
-/**
- * Starts and runs the game loop until the game ends.
- * This method continuously loops, determining the next player, obtaining user input,
- * increasing the round count, making a move, and updating the game status.
- * The user provides input in the form of two board positions:
- * - The first position represents the piece to be moved.
- * - The second position represents the destination.
- *
- */
+
+    /**
+     * Method that represents playing the board game.
+     */
     void play();
 }
