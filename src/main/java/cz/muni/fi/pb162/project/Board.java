@@ -1,6 +1,7 @@
 package cz.muni.fi.pb162.project;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -15,6 +16,7 @@ public class Board {
      */
     private static final String HEADER = "    A   B   C   D   E   F   G   H ";
     private static final String LINE = "  --------------------------------";
+    private static final String SEPARATOR = "|";
     private static final int DEFAULT_SIZE = 8;
     private static final int ROWS_FILLED_AT_START = 4;
     private final Piece[][] pieces;
@@ -128,12 +130,37 @@ public class Board {
             sb.append(i + 1).append(" ");
             for (int j = 0; j < getSize(); j++) {
                 Piece piece = getPiece(new Position(j, i));
-                sb.append("| ").append(piece != null ? piece.toString() : ' ').append(" ");
+                sb.append(SEPARATOR + ' ').append(piece != null ? piece.toString() : ' ').append(" ");
             }
-            sb.append("|").append(System.lineSeparator());
+            sb.append(SEPARATOR).append(System.lineSeparator());
         }
         sb.append(LINE);
         return sb.toString();
     }
+    private boolean areSameBoardsPieces(Board other){
+        for (int i = 0; i < this.getSize(); i++) {
+            for (int j = 0; j < this.getSize(); j++) {
+                Position curPos = new Position(j, i);
+                Piece thisPiece = this.getPiece(curPos);
+                Piece otherPiece = other.getPiece(curPos);
+                if (!(thisPiece == null && otherPiece == null) && !thisPiece.equals(otherPiece)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+    @Override
+    public boolean equals(Object o) {
+        if(this.getClass() != o.getClass()){
+            return false;
+        }
+        Board that = (Board) o;
+        return Arrays.deepEquals(this.pieces, that.pieces);
+    }
 
+    @Override
+    public int hashCode() {
+        return Arrays.deepHashCode(pieces);
+    }
 }

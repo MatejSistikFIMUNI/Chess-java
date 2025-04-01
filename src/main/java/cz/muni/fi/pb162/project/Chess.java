@@ -18,6 +18,10 @@ public class Chess extends Game{
         setInitialSet();
     }
 
+    private Chess(Player playerOne, Player playerTwo, Board board){
+        super(playerOne, playerTwo, board);
+    }
+
     /**
      *
      */
@@ -74,6 +78,20 @@ public class Chess extends Game{
     public void move(Position oldPosition, Position newPosition) {
         super.move(oldPosition, newPosition);
         promotion(PieceType.PAWN, PieceType.QUEEN, newPosition);
+    }
+    /**
+     * Concrete builder class for creating a Chess game.
+     * @author Matej Šištík
+     */
+    public static class Builder extends GameBuilder<Chess>{
+        /**
+         * Builds and returns a Chess game instance.
+         * @return a new Chess game with the configured players and board.
+         */
+        @Override
+        public Chess build() {
+            return new Chess(getPlayerOne(), getPlayerTwo(), getBoard());
+        }
     }
 
 }
