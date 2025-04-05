@@ -1,6 +1,12 @@
 package cz.muni.fi.pb162.project;
 
+import cz.muni.fi.pb162.project.moves.Move;
+import cz.muni.fi.pb162.project.moves.*;
+
+import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
@@ -15,6 +21,7 @@ public class Piece implements Prototype<Piece> {
     private final PieceType pieceType;
     private final Color color;
     private final long id;
+    private final List<Move> movementsStrategies;
 
     /**
      * Constructs a new piece with a specified color and piece type.
@@ -22,10 +29,21 @@ public class Piece implements Prototype<Piece> {
      * @param color The color of the piece (WHITE or BLACK).
      * @param pieceType The type of the piece (e.g., KING, QUEEN, etc.).
      */
+
     public Piece(Color color, PieceType pieceType) {
         this.id = ID_GEN.getAndIncrement();
         this.color = color;
         this.pieceType = pieceType;
+        this.movementsStrategies = switch (pieceType) {
+            case KING -> List.of(new Straight(1), new Diagonal(1));
+            case QUEEN -> List.of(new Straight(), new Diagonal());
+            case BISHOP -> List.of(new Diagonal());
+            case ROOK -> List.of(new Straight());
+            case KNIGHT -> List.of(new Knight());
+            case PAWN -> List.of(new Pawn());
+            case DRAUGHTS_KING -> List.of(new Diagonal(1), new Jump());
+            case DRAUGHTS_MAN -> List.of(new Diagonal(1, true), new Jump(true));
+        };
     }
 
 
@@ -48,12 +66,23 @@ public class Piece implements Prototype<Piece> {
     public final long getId() {
         return id;
     }
+    public List<Move> getMovementStrategies() {
+        return this.movementsStrategies;
+    }
     /**
      * Returns a string representation of the piece.
      * Uses the first letter of the piece type's name.
      *
      * @return A string representing the piece type.
      */
+    public Set<Position> getAllPossibleMoves(Game game) {
+        Set<Position> possiblePositions = new HashSet<>();
+        Position piecePosition= game.getBoard().findCoordinatesOfPieceById(id);
+        for (Move move: getMovementStrategies()){
+            possiblePositions.addAll(move.getAllowedMoves(game, piecePosition));
+        }
+        return possiblePositions;
+    }
     @Override
     public String toString() {
         return pieceType.name().substring(0,1);
@@ -67,9 +96,11 @@ public class Piece implements Prototype<Piece> {
     public Piece makeClone() {
         return new Piece(this);
     }
-
     @Override
     public boolean equals(Object o){
+        if (this == o){
+            return true;
+        }
         if(this.getClass() != o.getClass()){
             return false;
         }

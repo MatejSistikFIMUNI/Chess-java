@@ -1,8 +1,6 @@
 package cz.muni.fi.pb162.project;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 /**
  * @author Matej Šištík
@@ -75,6 +73,29 @@ public class Board {
 
     }
     /**
+     * Removes the specified pieces from the board.
+     * Iterates over the board to find and remove the pieces specified in the set.
+     * @param toRemove the set of pieces to be removed from the board
+     * @return a set of positions where the pieces were removed from
+     */
+    public Set<Position> removePieces(Set<Piece> toRemove) {
+        Set<Position> removed = new HashSet<>();
+        if (toRemove == null || toRemove.isEmpty()) {
+            return removed;
+        }
+        for (int i = 0; i < getSize(); i++) {
+            for (int j = 0; j < getSize(); j++) {
+                Position curPos = new Position(j, i);
+                Piece curPiece = getPiece(curPos);
+                if (curPiece != null && toRemove.contains(curPiece)) {
+                    putPieceOnBoard(curPos, null);
+                    removed.add(curPos);
+                }
+            }
+        }
+        return removed;
+    }
+    /**
      * method that finds piece on board with given unique id
      * @param id is unique id of piece that may be on the board
      * @return position of piece with given id if piece with given id is not on board returns null
@@ -87,7 +108,6 @@ public class Board {
                 if(curPiece != null && curPiece.getId() == id) {
                     return curPos;
                 }
-
             }
         }
         return null;
@@ -137,21 +157,11 @@ public class Board {
         sb.append(LINE);
         return sb.toString();
     }
-    private boolean areSameBoardsPieces(Board other){
-        for (int i = 0; i < this.getSize(); i++) {
-            for (int j = 0; j < this.getSize(); j++) {
-                Position curPos = new Position(j, i);
-                Piece thisPiece = this.getPiece(curPos);
-                Piece otherPiece = other.getPiece(curPos);
-                if (!(thisPiece == null && otherPiece == null) && !thisPiece.equals(otherPiece)) {
-                    return false;
-                }
-            }
-        }
-        return true;
-    }
     @Override
     public boolean equals(Object o) {
+        if (this == o){
+            return true;
+        }
         if(this.getClass() != o.getClass()){
             return false;
         }

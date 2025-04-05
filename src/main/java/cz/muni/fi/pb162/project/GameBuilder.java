@@ -19,9 +19,9 @@ public abstract class GameBuilder<T extends Game> {
          */
         public GameBuilder<T> addPlayer(Player player){
             if (getPlayerOne() == null) {
-                this.setPlayerOne(player);
+                this.playerOne = player;
             } else if (getPlayerTwo() == null) {
-                this.setPlayerTwo(player);
+                this.playerTwo = player;
             }
             return this;
         }
@@ -44,12 +44,6 @@ public abstract class GameBuilder<T extends Game> {
         }
         protected Board getBoard(){
             return board;
-        }
-        protected void setPlayerOne(Player player){
-            playerOne = player;
-        }
-        protected void setPlayerTwo(Player player){
-            playerTwo = playerOne;
         }
 
         /**
