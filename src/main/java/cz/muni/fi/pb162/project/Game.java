@@ -119,6 +119,9 @@ public abstract class Game implements Playable {
 
     @Override
     public boolean equals(Object o) {
+        if (this == o){
+            return true;
+        }
         if (!(o instanceof Game that)) {
             return false;
         }
