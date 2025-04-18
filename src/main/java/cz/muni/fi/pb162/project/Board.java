@@ -8,7 +8,7 @@ import java.util.*;
  * The size is set during the construction
  * The board consists of a two-dimensional array of pieces. Initially, the board is empty
  */
-public class Board {
+public class Board implements Prototype<Board> {
     /**
      * Default value for normal game of chess
      */
@@ -31,6 +31,14 @@ public class Board {
      */
     public Board(){
         this(DEFAULT_SIZE);
+    }
+
+    /**
+     * Private constructor used for creating a copy of the board.
+     * @param pieces the two-dimensional array of pieces to copy
+     */
+    private Board(Piece[][] pieces) {
+        this.pieces = pieces;
     }
     /**
      * The inRange method checks whether positions are inbounds
@@ -113,6 +121,66 @@ public class Board {
         return null;
     }
     /**
+     * Adds all occupied positions on the board to the provided sorted set.
+     * Iterates through the board and checks for non-null pieces, adding their positions to the set.
+     * @param positions the sorted set to which occupied positions will be added
+     */
+    protected void addOccupiedPositions(SortedSet<Position> positions) {
+        for (int i = 0; i < getSize(); i++) {
+            for (int j = 0; j < getSize(); j++) {
+                Position pos = new Position(i, j);
+                if (getPiece(pos) != null) {
+                    positions.add(pos);
+                }
+            }
+        }
+    }
+
+    /**
+     * Retrieves all occupied positions on the board in reverse order using a custom comparator.
+     * @return a sorted set of occupied positions in reverse order
+     */
+    public SortedSet<Position> getOccupiedPositionsA() {
+        SortedSet<Position> sortedSet = new TreeSet<>(new PositionInverseComparator());
+        addOccupiedPositions(sortedSet);
+        return sortedSet;
+    }
+
+    /**
+     * Retrieves all occupied positions on the board in reverse order using an anonymous comparator.
+     * @return a sorted set of occupied positions in reverse order
+     */
+    public SortedSet<Position> getOccupiedPositionsB() {
+        SortedSet<Position> sortedSet = new TreeSet<>(new Comparator<>() {
+            @Override
+            public int compare(Position p1, Position p2) {
+                return p2.compareTo(p1); // inverse of natural order
+            }
+        });
+        addOccupiedPositions(sortedSet);
+        return sortedSet;
+    }
+
+    /**
+     * Retrieves all occupied positions on the board in reverse order using a lambda expression.
+     * @return a sorted set of occupied positions in reverse order
+     */
+    public SortedSet<Position> getOccupiedPositionsC() {
+        SortedSet<Position> sortedSet = new TreeSet<>((p1, p2) -> p2.compareTo(p1));
+        addOccupiedPositions(sortedSet);
+        return sortedSet;
+    }
+
+    /**
+     * Retrieves all occupied positions on the board in reverse order using the Comparator.reverseOrder method.
+     * @return a sorted set of occupied positions in reverse order
+     */
+    public SortedSet<Position> getOccupiedPositionsD() {
+        SortedSet<Position> sortedSet = new TreeSet<>(Comparator.reverseOrder());
+        addOccupiedPositions(sortedSet);
+        return sortedSet;
+    }
+    /**
      * The method that returns piece at given position
      * @param position the position of piece to be returned
      * @return returns piece at given position if position contains piece
@@ -172,5 +240,14 @@ public class Board {
     @Override
     public int hashCode() {
         return Arrays.deepHashCode(pieces);
+    }
+
+    /**
+     * Creates a clone of the current board.
+     * @return a new board instance with the same pieces
+     */
+    @Override
+    public Board makeClone() {
+        return new Board(Arrays.stream(pieces).map(row -> Arrays.copyOf(row, getSize())).toArray(Piece[][]::new));
     }
 }
