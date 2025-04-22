@@ -56,7 +56,20 @@ public abstract class Game implements Playable {
         return currentPlayerColor == oldPosPiece.getColor()
                 && (newPosPiece == null || newPosPiece.getColor() != currentPlayerColor);
     }
+    private void validateAndProcessMove(Player currentPlayer, Position oldPosition, Position newPosition)
+            throws EmptySquareException, NotAllowedMoveException {
+        Piece oldPosPiece = board.getPiece(oldPosition);
+        Piece newPosPiece = board.getPiece(newPosition);
+        if (oldPosPiece == null) {
+            throw new EmptySquareException("Position of piece to be moved is either empty or outside the boundaries");
+        }
+        if (!validateMove(currentPlayer.color(), oldPosPiece, newPosPiece)) {
+            throw new NotAllowedMoveException("The player made an illegal move");
+        }
 
+        move(oldPosition, newPosition);
+        round++;
+    }
     /**
      * Reads and parses a position input from the player.
      * @return The parsed position as a {@link Position} object.
@@ -66,7 +79,7 @@ public abstract class Game implements Playable {
         var position = SCANNER.next().trim();
         char column = position.charAt(0);
         if (!Character.isAlphabetic(column) || !Character.isDigit(position.charAt(1))) {
-            throw new InvalidFormatOfInputException();
+            throw new InvalidFormatOfInputException("Invalid input format: " + position);
         }
         int line = Integer.parseInt(String.valueOf(position.charAt(1)));
         return new Position(column, line);
@@ -79,24 +92,12 @@ public abstract class Game implements Playable {
      * @throws NotAllowedMoveException if a player attempts an illegal move.
      */
     @Override
-    public void play() throws EmptySquareException, NotAllowedMoveException {
+    public void play() throws EmptySquareException, NotAllowedMoveException, InvalidFormatOfInputException {
         while (getStateOfGame() == StateOfGame.PLAYING) {
             Player playerOnTurn = getCurrentPlayer();
             Position oldPosition = getInputFromPlayer();
             Position newPosition = getInputFromPlayer();
-            Piece oldPosPiece = board.getPiece(oldPosition);
-            Piece newPosPiece = board.getPiece(newPosition);
-            if (oldPosPiece == null) {
-                throw new EmptySquareException(
-                        "Position of piece to be moved is either empty or outside the boundaries"
-                );
-            }
-            if (validateMove(playerOnTurn.color(), oldPosPiece, newPosPiece)) {
-                move(oldPosition, newPosition);
-                round++;
-            } else {
-                throw new NotAllowedMoveException("the player made illegal move");
-            }
+            validateAndProcessMove(playerOnTurn, oldPosition, newPosition);
             updateStatus();
         }
     }
