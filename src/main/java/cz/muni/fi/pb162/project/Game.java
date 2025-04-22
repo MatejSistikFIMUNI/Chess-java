@@ -1,5 +1,9 @@
 package cz.muni.fi.pb162.project;
 
+import cz.muni.fi.pb162.project.exceptions.EmptySquareException;
+import cz.muni.fi.pb162.project.exceptions.InvalidFormatOfInputException;
+import cz.muni.fi.pb162.project.exceptions.NotAllowedMoveException;
+
 import java.util.Objects;
 import java.util.Scanner;
 
@@ -41,25 +45,57 @@ public abstract class Game implements Playable {
             getBoard().putPieceOnBoard(piecePosition, new Piece(piece.getColor(), promotion));
         }
     }
-    private boolean validateMove(Color currentPlayerColor, Piece oldPosPiece, Piece newPosPiece){
-        return oldPosPiece != null && currentPlayerColor == oldPosPiece.getColor()
+    /**
+     * Validates if a move is allowed based on the current player's color and the pieces involved.
+     * @param currentPlayerColor The color of the player making the move.
+     * @param oldPosPiece The piece at the starting position of the move.
+     * @param newPosPiece The piece at the target position of the move, if any.
+     * @return true if the move is valid, false otherwise.
+     */
+    private boolean validateMove(Color currentPlayerColor, Piece oldPosPiece, Piece newPosPiece) {
+        return currentPlayerColor == oldPosPiece.getColor()
                 && (newPosPiece == null || newPosPiece.getColor() != currentPlayerColor);
     }
+
+    /**
+     * Reads and parses a position input from the player.
+     * @return The parsed position as a {@link Position} object.
+     * @throws InvalidFormatOfInputException if the input format is invalid.
+     */
     private Position getInputFromPlayer() {
         var position = SCANNER.next().trim();
         char column = position.charAt(0);
+        if (!Character.isAlphabetic(column) || !Character.isDigit(position.charAt(1))) {
+            throw new InvalidFormatOfInputException();
+        }
         int line = Integer.parseInt(String.valueOf(position.charAt(1)));
         return new Position(column, line);
     }
+
+    /**
+     * Executes the main game loop, allowing players to take turns making moves
+     * until the game ends. Validates moves and updates the game state accordingly.
+     * @throws EmptySquareException if the starting position of a move is empty.
+     * @throws NotAllowedMoveException if a player attempts an illegal move.
+     */
     @Override
-    public void play() {
-        while (getStateOfGame() == StateOfGame.PLAYING){
+    public void play() throws EmptySquareException, NotAllowedMoveException {
+        while (getStateOfGame() == StateOfGame.PLAYING) {
             Player playerOnTurn = getCurrentPlayer();
             Position oldPosition = getInputFromPlayer();
             Position newPosition = getInputFromPlayer();
-            if (validateMove(playerOnTurn.color(), board.getPiece(oldPosition), board.getPiece(newPosition))) {
+            Piece oldPosPiece = board.getPiece(oldPosition);
+            Piece newPosPiece = board.getPiece(newPosition);
+            if (oldPosPiece == null) {
+                throw new EmptySquareException(
+                        "Position of piece to be moved is either empty or outside the boundaries"
+                );
+            }
+            if (validateMove(playerOnTurn.color(), oldPosPiece, newPosPiece)) {
                 move(oldPosition, newPosition);
                 round++;
+            } else {
+                throw new NotAllowedMoveException("the player made illegal move");
             }
             updateStatus();
         }
