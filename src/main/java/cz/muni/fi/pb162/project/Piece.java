@@ -3,10 +3,7 @@ package cz.muni.fi.pb162.project;
 import cz.muni.fi.pb162.project.moves.Move;
 import cz.muni.fi.pb162.project.moves.*;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.concurrent.atomic.AtomicLong;
 
 /**
@@ -67,7 +64,8 @@ public class Piece implements Prototype<Piece> {
         return id;
     }
     public List<Move> getMovementStrategies() {
-        return this.movementsStrategies;
+
+        return new ArrayList<>(movementsStrategies);
     }
     /**
      * Returns a string representation of the piece.

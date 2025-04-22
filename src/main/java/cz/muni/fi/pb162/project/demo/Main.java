@@ -28,7 +28,6 @@ public class Main {
                 .addPieceToBoard(new Position('e', 1), new Piece(Color.WHITE, PieceType.KING))
                 .build();
         System.out.println(game.getBoard());
-
     }
 
 }

@@ -10,7 +10,7 @@ package cz.muni.fi.pb162.project;
  *  @param column The column index (0-based).
  *  @param line   The line index (0-based).
  */
-public record Position(int column, int line) {
+public record Position(int column, int line) implements Comparable<Position>{
     /**
      * constant containing ascii value of 'a'
      */
@@ -34,12 +34,29 @@ public record Position(int column, int line) {
     public Position add(Position position) {
         return new Position(column + position.column(), line + position.line());
     }
+
+    /**
+     * Compares this position with another position for order.
+     * Positions are compared first by their column values, and if those are equal,
+     * by their line values.
+     *
+     * @param other the position to be compared with this position
+     * @return a negative integer, zero, or a positive integer as this position
+     *         is less than, equal to, or greater than the specified position
+     */
+    @Override
+    public int compareTo(Position other) {
+        int lineComparison = Integer.compare(this.line(), other.line());
+        return lineComparison != 0 ? lineComparison : Integer.compare(this.column(), other.column());
+    }
+
     /**
      * method that converts positions into human-readable format
      * char starting from character a representing column
      * number starting from 1 representing line
      * @return human-readable format of position
      */
+
     @Override
     public String toString() {
         return (char)(column + VALUE_OF_A) + String.valueOf(line + 1);
