@@ -36,6 +36,7 @@ public class Tournament {
      * @param name the name of the player to search for
      * @return a collection of games involving the specified player
      */
+    // I already implemented this part using streams in previous iteration (iteration-07)
     public Collection<Game> findGamesOfPlayer(String name) {
         return gamesHistory.keySet().stream()
                 .filter(game -> game.getPlayerOne().name().equals(name) || game.getPlayerTwo().name().equals(name))

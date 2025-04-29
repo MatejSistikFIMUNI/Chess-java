@@ -5,6 +5,7 @@ import cz.muni.fi.pb162.project.moves.*;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.stream.Collectors;
 
 /**
  * Represents a generic piece of a game.
@@ -28,9 +29,9 @@ public class Piece implements Prototype<Piece> {
      */
 
     public Piece(Color color, PieceType pieceType) {
+        this.color = Objects.requireNonNull(color, "color cannot be null");
+        this.pieceType = Objects.requireNonNull(pieceType, "pieceType cannot be null");
         this.id = ID_GEN.getAndIncrement();
-        this.color = color;
-        this.pieceType = pieceType;
         this.movementsStrategies = switch (pieceType) {
             case KING -> List.of(new Straight(1), new Diagonal(1));
             case QUEEN -> List.of(new Straight(), new Diagonal());
@@ -73,6 +74,7 @@ public class Piece implements Prototype<Piece> {
      *
      * @return A string representing the piece type.
      */
+    /*
     public Set<Position> getAllPossibleMoves(Game game) {
         Set<Position> possiblePositions = new HashSet<>();
         Position piecePosition= game.getBoard().findCoordinatesOfPieceById(id);
@@ -81,6 +83,25 @@ public class Piece implements Prototype<Piece> {
         }
         return possiblePositions;
     }
+    */
+    /**
+     * Retrieves all possible moves for the current piece based on its movement strategies.
+     * The method calculates the possible positions the piece can move to, considering the game state.
+     *
+     * @param game The current game instance, which provides the board and game state.
+     * @return A set of positions representing all valid moves for the piece.
+     */
+    public Set<Position> getAllPossibleMoves(Game game) {
+        Position piecePosition = game.getBoard().findCoordinatesOfPieceById(id);
+        return getMovementStrategies().stream()
+                .flatMap(move -> move.getAllowedMoves(game, piecePosition).stream())
+                .collect(Collectors.toSet());
+    }
+    /**
+     * Returns a string representation of the piece.
+     * Uses the first letter of the piece type's name.
+     * @return A string representing the piece type.
+     */
     @Override
     public String toString() {
         return pieceType.name().substring(0,1);

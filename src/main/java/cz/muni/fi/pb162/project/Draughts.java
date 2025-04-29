@@ -1,4 +1,7 @@
 package cz.muni.fi.pb162.project;
+
+import cz.muni.fi.pb162.project.exceptions.MissingPlayerException;
+
 /**
  * Represents a Draughts game, extending the base Game class.
  * This class initializes a standard chessboard with the initial
@@ -59,16 +62,23 @@ public class Draughts extends Game{
         }
     }
     /**
-     * Concrete builder class for creating a Chess game.
+     * Concrete builder class for creating a Draughts game.
+     * This builder allows for the configuration and instantiation
+     * of a Draughts game with the specified players and board.
      * @author Matej Šištík
      */
-    public static class Builder extends GameBuilder<Draughts>{
+    public static class Builder extends GameBuilder<Draughts> {
         /**
-         * Builds and returns a Chess game instance.
-         * @return a new Draughts game with the configured players and board.
+         * Builds and returns a Draughts game instance.
+         * Ensures that both players are specified before creating the game.
+         * @return a new Draughts game with the configured players and board
+         * @throws MissingPlayerException if one or both players are not specified
          */
         @Override
         public Draughts build() {
+            if (getPlayerTwo() == null) {
+                throw new MissingPlayerException(getPlayerOne() == null ? "No player specified" : "Player two missing");
+            }
             return new Draughts(getPlayerOne(), getPlayerTwo(), getBoard());
         }
     }

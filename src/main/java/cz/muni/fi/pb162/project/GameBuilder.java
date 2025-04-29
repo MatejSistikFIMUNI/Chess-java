@@ -1,4 +1,6 @@
 package cz.muni.fi.pb162.project;
+
+
 /**
  * Abstract class representing a builder for creating a game instance.
  * This class follows the builder pattern and allows for step-by-step

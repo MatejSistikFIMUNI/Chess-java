@@ -67,6 +67,7 @@ public class Board implements Prototype<Board> {
      * all non-null pieces into an array.
      * @return an array containing all the pieces currently on the board.
      */
+    /*
     protected Piece[] getAllPiecesFromBoard() {
         List<Piece> piecesOnBoard = new ArrayList<>(getSize() * ROWS_FILLED_AT_START);
         for (int i = 0; i < getSize(); i++) {
@@ -78,7 +79,16 @@ public class Board implements Prototype<Board> {
             }
         }
         return piecesOnBoard.toArray(new Piece[0]);
-
+    }*/
+    /**
+     * Retrieves all the pieces currently present on the board.
+     * This method uses streams to iterate through all the rows and columns
+     * of the board, filtering out null values and collecting the non-null
+     * pieces into an array.
+     * @return an array containing all the pieces currently on the board
+     */
+    protected Piece[] getAllPiecesFromBoard(){
+        return Arrays.stream(pieces).flatMap(row -> Arrays.stream(row).filter(Objects::nonNull)).toArray(Piece[]::new);
     }
     /**
      * Removes the specified pieces from the board.
