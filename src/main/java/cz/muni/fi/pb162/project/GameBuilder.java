@@ -47,6 +47,14 @@ public abstract class GameBuilder<T extends Game> {
         protected Board getBoard(){
             return board;
         }
+        protected Player setPlayerOne(Player playerOne) {
+            this.playerOne = playerOne;
+            return this.playerOne;
+        }
+        protected Player setPlayerTwo(Player playerTwo) {
+            this.playerTwo = playerTwo;
+            return this.playerTwo;
+        }
 
         /**
          * Builds and returns an instance of the game.

@@ -2,6 +2,8 @@ package cz.muni.fi.pb162.project.demo;
 
 import cz.muni.fi.pb162.project.*;
 
+import java.io.IOException;
+
 /**
  * Class for running main method.
  *
@@ -27,7 +29,12 @@ public class Main {
                 .addPlayer(new Player("Pat", Color.BLACK))
                 .addPieceToBoard(new Position('e', 1), new Piece(Color.WHITE, PieceType.KING))
                 .build();
-        System.out.println(game.getBoard());
+        try {
+            game.writeJson(System.out, game);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
     }
 
 }
