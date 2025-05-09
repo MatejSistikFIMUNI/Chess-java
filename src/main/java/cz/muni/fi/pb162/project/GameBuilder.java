@@ -47,13 +47,11 @@ public abstract class GameBuilder<T extends Game> {
         protected Board getBoard(){
             return board;
         }
-        protected Player setPlayerOne(Player playerOne) {
+        protected void setPlayerOne(Player playerOne) {
             this.playerOne = playerOne;
-            return this.playerOne;
         }
-        protected Player setPlayerTwo(Player playerTwo) {
+        protected void setPlayerTwo(Player playerTwo) {
             this.playerTwo = playerTwo;
-            return this.playerTwo;
         }
 
         /**

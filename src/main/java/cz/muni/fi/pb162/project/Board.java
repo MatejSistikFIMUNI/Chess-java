@@ -16,7 +16,6 @@ public class Board implements Prototype<Board> {
     private static final String LINE = "  --------------------------------";
     private static final String SEPARATOR = "|";
     private static final int DEFAULT_SIZE = 8;
-    private static final int ROWS_FILLED_AT_START = 4;
     private final Piece[][] pieces;
     /**
      * Constructs a square board with the specified size
@@ -61,12 +60,7 @@ public class Board implements Prototype<Board> {
         }
         return true;
     }
-    /**
-     * Retrieves all the pieces currently present on the board.
-     * This method iterates through all the positions on the board and collects
-     * all non-null pieces into an array.
-     * @return an array containing all the pieces currently on the board.
-     */
+
     /*
     protected Piece[] getAllPiecesFromBoard() {
         List<Piece> piecesOnBoard = new ArrayList<>(getSize() * ROWS_FILLED_AT_START);
@@ -258,6 +252,8 @@ public class Board implements Prototype<Board> {
      */
     @Override
     public Board makeClone() {
-        return new Board(Arrays.stream(pieces).map(row -> Arrays.copyOf(row, getSize())).toArray(Piece[][]::new));
+        return new Board(Arrays.stream(pieces)
+                .map(row -> Arrays.copyOf(row, getSize()))
+                .toArray(Piece[][]::new));
     }
 }
