@@ -3,6 +3,7 @@ package cz.muni.fi.pb162.project;
 import cz.muni.fi.pb162.project.exceptions.MissingPlayerException;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 
 /**
@@ -116,7 +117,7 @@ public class Chess extends Game implements GameWritable{
      */
     @Override
     public void write(OutputStream os) throws IOException {
-        try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"))) {
+        try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, StandardCharsets.UTF_8))) {
             writer.write(getPlayerOne().name() + "-" + getPlayerOne().color() + ";" +
                     getPlayerTwo().name() + "-" + getPlayerTwo().color());
             writer.write(System.lineSeparator());
@@ -197,7 +198,7 @@ public class Chess extends Game implements GameWritable{
          */
         @Override
         public Builder read(InputStream is, boolean hasHeader) throws IOException {
-            try (BufferedReader reader = new BufferedReader(new InputStreamReader(is, "UTF-8"))) {
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
                 String line;
 
                 if (hasHeader) {

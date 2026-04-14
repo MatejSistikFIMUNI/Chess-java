@@ -68,12 +68,7 @@ public class Piece implements Prototype<Piece> {
 
         return new ArrayList<>(movementsStrategies);
     }
-    /**
-     * Returns a string representation of the piece.
-     * Uses the first letter of the piece type's name.
-     *
-     * @return A string representing the piece type.
-     */
+
     /*
     public Set<Position> getAllPossibleMoves(Game game) {
         Set<Position> possiblePositions = new HashSet<>();
@@ -99,12 +94,14 @@ public class Piece implements Prototype<Piece> {
     }
     /**
      * Returns a string representation of the piece.
-     * Uses the first letter of the piece type's name.
-     * @return A string representing the piece type.
+     * The representation is based on the Unicode character of the piece type and color.
+     * @return A string representing the piece using its Unicode symbol.
      */
     @Override
     public String toString() {
-        return pieceType.name().substring(0,1);
+        return String.valueOf((char) Integer.parseInt(pieceType.ordinal() >= PieceType.DRAUGHTS_MAN.ordinal()
+                ? "26C" + (char) (color.ordinal() + pieceType.ordinal() - PieceType.DRAUGHTS_MAN.ordinal()) :
+                "265" + (char) (color.ordinal() * 13 + pieceType.ordinal() + 52), 16));
     }
     /**
      * Creates a clone of the current piece.
