@@ -1,53 +1,117 @@
-# PB162 seminar project
+# Java Board Game Engine
 
-## Objectives
-* Practice the knowledge gained so far. 
+A Java implementation of a simple board-game engine supporting Chess and Draughts.
 
-## Tasks
-We want to use fancy black-and-white Unicode icons instead of boring letters when showing the game board.
-The icons are defined in the `pieces.txt` file. If you open the file in the IDE and see Unicode values,
-e.g., "\u2654", instead of fancy icons, you need to set a monospace font in the settings, e.g.,
-DejaVu Sans Mono, Everson Mono, FreeSerif, Chrysanthi Unicode, etc.
+The project focuses on object-oriented design, reusable game logic, movement validation, board representation, file I/O, testing, and basic CI setup.
 
-1. Update the `Piece` class so that it is displayed as an icon of the correct color instead of a letter.
-   - You need to store a fancy icon for each combination of a piece's color and type. 
-     Decide how to do this efficiently. Add an appropriate attribute to the `Piece` class.
-   - Refactor the `toString()` method so that it returns an appropriate icon based on the type and color
-     of the specific piece. To get the icons, you have to read them from the file. However, 
-     the icons are read from the file only once **and not sooner than firstly required** (lazy reading),
-     i.e., after only the first call of the `Piece.toString()` method (and never again).
-     > Icons are encoded as Unicode characters. Therefore, read them as ordinary `String` values.
-   - If anything goes wrong during the icons reading, then the `toString()` method fails with an exception.
-     But because it can't fail with checked exceptions, you have to transform them into unchecked exceptions.
-2. Clear the `Main.main` method. Add the following code:
-   - Create a chess game with Mat (white pieces) and Pat (black pieces) players.
-   - Create an infinite loop for `Game.play()`. If the method throws some exception (due to incorrect input), 
-     then the error message is printed to the standard **error** output, and the game continues. 
-3. Run the game :-) Use `CTRL+D` to end the game.
+## Technologies
 
-# Takeaways
-* The Unicode values used for icons are as follows:
-  ```
-  WHITE-KING:\u2654
-  WHITE-QUEEN:\u2655
-  WHITE-BISHOP:\u2657
-  WHITE-ROOK:\u2656
-  WHITE-KNIGHT:\u2658
-  WHITE-PAWN:\u2659
-  BLACK-KING:\u265A
-  BLACK-QUEEN:\u265B
-  BLACK-BISHOP:\u265D
-  BLACK-ROOK:\u265C
-  BLACK-KNIGHT:\u265E
-  BLACK-PAWN:\u265F
-  WHITE-DRAUGHTS_MAN:\u26C0
-  WHITE-DRAUGHTS_KING:\u26C1
-  BLACK-DRAUGHTS_MAN:\u26C2
-  BLACK-DRAUGHTS_KING:\u26C3
-  ```
+* Java 21
+* Maven
+* JUnit
+* AssertJ
+* Checkstyle
+* GitLab CI
+* Gson
 
-## Features to be manually checked by tutors 
-* The "pieces.txt" is defined as a constant.
-* The icons are read only once and only when first needed.
-* Dealing with exceptions in the `Piece.toString()`, conversion to unchecked exceptions.
-* Dealing with exceptions in the `Main` class.
+## Features
+
+* Generic board-game model
+* Chess and Draughts implementations
+* Board representation with coordinate-based positions
+* Piece model with color, type, ID, and movement rules
+* Strategy-based movement logic
+* Turn handling and basic game-state tracking
+* Pawn/man promotion
+* Unicode board output
+* File import/export of game state
+* Custom exceptions for invalid moves and input
+* Tournament history with stored board states
+* Automated tests
+* CI pipeline for build and style checks
+
+## Architecture
+
+The project is built around a shared game model.
+
+Main components:
+
+* `Game` – common abstraction for board games
+* `Chess` – chess-specific setup and behavior
+* `Draughts` – draughts-specific setup and behavior
+* `Board` – square board representation
+* `Piece` – game piece with movement strategies
+* `Position` – board coordinates
+* `Player` – player identity and color
+* `Tournament` – history of played games
+
+Movement logic is separated into strategy classes such as:
+
+* `Straight`
+* `Diagonal`
+* `Knight`
+* `Pawn`
+* `Jump`
+
+This keeps the piece model simpler and makes the movement rules easier to extend.
+
+## Design Patterns
+
+The project uses several basic design patterns:
+
+* **Strategy** for piece movement
+* **Builder** for configurable game creation
+* **Prototype** for copying board and piece state
+
+## Running the Project
+
+Requirements:
+
+* Java 21
+* Maven
+
+Build the project:
+
+```bash
+mvn clean install
+```
+
+Run tests:
+
+```bash
+mvn test
+```
+
+Run build with Checkstyle:
+
+```bash
+mvn clean install -Dcheckstyle.fail=true
+```
+
+## Example
+
+Example move input:
+
+```text
+e2 e4
+```
+
+The demo application prints the board in the terminal using Unicode symbols.
+
+## Limitations
+
+This is an academic project focused on OOP design and rule modeling.
+
+It does not implement all advanced chess rules such as castling, en passant, full check/checkmate detection, draw rules, or AI move search.
+
+## What I Practiced
+
+* Java OOP design
+* working with interfaces, abstract classes, records, and enums
+* reusable movement logic
+* custom exceptions
+* file input/output
+* Maven project structure
+* automated testing
+* Checkstyle
+* GitLab CI
